@@ -73,18 +73,20 @@ public class QuadTreeNode : GraphReadOnlyPlugin<Node2D>
         }
         else
         {
-            //Create new cell and add the current parent cell as its child.
+            /*
+            Create new cell and add the current parent cell as its child.
 
-            //X increases rightwards, Y upwards.
-            //West is on the left, east on right.
+            X increases rightwards, Y upwards.
+            West is on the left, east on right.
 
-            //Since the origin of a cell is in its top left, we only need to check if the new node
-            //is to the left or right of the cells left (west) boundary. Note that the new parent cell is
-            //2x bigger on the X and Y direction. If the new node is to the left of its west boundary
-            //(OutsideLeft == true), let the new parent cell grow to the left of the current parent cell, covering both
-            //the current parent cell and the new cell, else (new node on the right of the west bounds) let it grow on 
-            //the same X axis, covering a large area on the right of the current parent cell. If the new cell is still
-            //out of bounds, let it recursively grow again.
+            Since the origin of a cell is in its top left, we only need to check if the new node
+            is to the left or right of the cells left (west) boundary. Note that the new parent cell is
+            2x bigger on the X and Y direction. If the new node is to the left of its west boundary
+            (OutsideLeft == true), let the new parent cell grow to the left of the current parent cell, covering both
+            the current parent cell and the new cell, else (new node on the right of the west bounds) let it grow on 
+            the same X axis, covering a large area on the right of the current parent cell. If the new cell is still
+            out of bounds, let it recursively grow again.
+            */
 
             bool OutsideLeft = _ParentCell.West > node.Loc.X;
             float newCellPosX = _ParentCell.West;
