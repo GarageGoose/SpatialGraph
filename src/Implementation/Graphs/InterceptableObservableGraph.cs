@@ -80,16 +80,20 @@ public class InterceptableObservableGraph<TNode> : Graph<TNode>, IInterceptableO
         GraphChangeLog<TNode> log = new(this);
         log.EdgeRemoval(ID);
         ApplyChangeSet(log);
+
+        //wth
         return IsEdgeRemoved == true ? _Edges.ContainsKey(ID) ? false : true : false; 
     }
 
     /// <inheritdoc/>
     public override bool RemoveNode(uint ID)
     {
-        bool IsNodeRemoved = _Edges.ContainsKey(ID);
+        bool IsNodeRemoved = _Nodes.ContainsKey(ID);
         GraphChangeLog<TNode> log = new(this);
         log.NodeRemoval(ID);
         ApplyChangeSet(log);
+
+        //wth
         return IsNodeRemoved == true ? _Edges.ContainsKey(ID) ? false : true : false; 
     }
 

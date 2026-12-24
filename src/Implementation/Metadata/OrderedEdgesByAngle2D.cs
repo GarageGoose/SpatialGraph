@@ -1,3 +1,4 @@
+using System.Security.Principal;
 using SpatialGraph.Extensions;
 namespace SpatialGraph.Metadata;
 
@@ -6,8 +7,8 @@ namespace SpatialGraph.Metadata;
 /// </summary>
 public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
 {
-    //node id, edge id, angle from node
-    Dictionary<uint, SortedList<uint, float>> SortedEdges = new();
+    //In order: node id, edge id, angle from node
+    Dictionary<uint, SortedSet<AngleIDPair>> SortedEdges = new();
 
     /// <summary>
     /// Returns a dictionary of connected edges from a node with its angle relative to the node. Keyed by ID, returns node in radians.
@@ -131,5 +132,18 @@ public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
     {
         SortedEdges[edge.NodeID1].Remove(edge.ID);
         SortedEdges[edge.NodeID2].Remove(edge.ID);
+    }
+}
+
+internal readonly record struct AngleIDPair(float Angle, uint ID) : IComparable<AngleIDPair>
+{
+    public int CompareTo(AngleIDPair other)
+    {
+        int angleComp = Angle.CompareTo(other.Angle);
+        if(angleComp != 0)
+        {
+            return angleComp;
+        }
+        return ID.CompareTo(other.ID);
     }
 }

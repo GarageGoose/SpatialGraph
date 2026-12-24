@@ -144,7 +144,7 @@ public class GraphChangeLog<TNode> : IReadOnlyModificationLog<TNode> where TNode
 
         foreach(uint edgeID in batchedMods.EdgeRemovals())
         {
-            NodeRemoval(edgeID);
+            EdgeRemoval(edgeID);
         }
     }
 
@@ -189,9 +189,12 @@ public class GraphChangeLog<TNode> : IReadOnlyModificationLog<TNode> where TNode
     public void EdgeRemoval(uint ID)
     {
         UnlogEdge(ID);
+
+        //Check if edge actually exist first before making a log.
         if(BaseGraph.Edges.TryGetValue(ID, out Edge edge))
         {
             removedEdges[ID] = new(edge, ID);
+            edgeModType[ID] = ModificationType.Remove;
         }
     }
 
@@ -202,9 +205,12 @@ public class GraphChangeLog<TNode> : IReadOnlyModificationLog<TNode> where TNode
     public void NodeRemoval(uint ID)
     {
         UnlogNode(ID);
+
+        //Check if node actually exist first before making a log.
         if(BaseGraph.Nodes.TryGetValue(ID, out TNode node))
         {
             removedNodes[ID] = new(node, ID);
+            nodeModType[ID] = ModificationType.Remove;
         }
     }
 
@@ -231,6 +237,7 @@ public class GraphChangeLog<TNode> : IReadOnlyModificationLog<TNode> where TNode
                 break;
             }
         }
+        edgeModType.Remove(ID);
     }
 
     /// <summary>
@@ -256,6 +263,7 @@ public class GraphChangeLog<TNode> : IReadOnlyModificationLog<TNode> where TNode
                 break;
             }
         }
+        nodeModType.Remove(ID);
     }
 
     /// <summary>

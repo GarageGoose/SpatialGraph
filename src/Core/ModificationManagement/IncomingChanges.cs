@@ -60,7 +60,7 @@ public class GraphIncomingChanges<TNode> : IReadOnlyGraphIncomingChanges<TNode> 
     /// <param name="node">Node to upsert.</param>
     public void UpsertNode(TNode node)
     {
-        nodesForUpsert.Add(node.ID, node);
+        nodesForUpsert[node.ID] = node;
         nodesForRemoval.Remove(node.ID);
     }
 
@@ -90,7 +90,7 @@ public class GraphIncomingChanges<TNode> : IReadOnlyGraphIncomingChanges<TNode> 
     /// <param name="edge">Edge to upsert.</param>
     public void UpsertEdge(Edge edge)
     {
-        edgesForUpsert.Add(edge.ID, edge);
+        edgesForUpsert[edge.ID] = edge;
         edgesForRemoval.Remove(edge.ID);
     }
 
@@ -112,32 +112,6 @@ public class GraphIncomingChanges<TNode> : IReadOnlyGraphIncomingChanges<TNode> 
     {
         edgesForUpsert.Remove(edgeID);
         edgesForRemoval.Remove(edgeID);
-    }
-
-    /// <summary>
-    /// Union between two GraphIncomingChanges.
-    /// </summary>
-    /// <param name="GraphIncomingChanges">GraphIncomingChanges to perform the union to.</param>
-    public void Union(GraphIncomingChanges<TNode> GraphIncomingChanges)
-    {
-        //WIP!!!
-        nodesForUpsert = new(nodesForUpsert.Union(GraphIncomingChanges.nodesForUpsert));
-        nodesForRemoval.UnionWith(GraphIncomingChanges.nodesForRemoval);
-        edgesForUpsert = new(edgesForUpsert.Union(GraphIncomingChanges.edgesForUpsert));
-        edgesForRemoval.UnionWith(GraphIncomingChanges.edgesForRemoval);
-    }
-
-    /// <summary>
-    /// Intersect between two GraphIncomingChanges.
-    /// </summary>
-    /// <param name="GraphIncomingChanges">GraphIncomingChanges to perform the intersection to.</param>
-    public void Intersect(GraphIncomingChanges<TNode> GraphIncomingChanges)
-    {
-        //WIP!!!
-        nodesForUpsert = new(nodesForUpsert.Intersect(GraphIncomingChanges.nodesForUpsert));
-        nodesForRemoval.IntersectWith(GraphIncomingChanges.nodesForRemoval);
-        edgesForUpsert = new(edgesForUpsert.Intersect(GraphIncomingChanges.edgesForUpsert));
-        edgesForRemoval.IntersectWith(GraphIncomingChanges.edgesForRemoval);
     }
 
     /// <inheritdoc/>
