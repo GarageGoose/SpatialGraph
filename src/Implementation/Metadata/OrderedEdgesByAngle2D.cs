@@ -3,79 +3,19 @@ using SpatialGraph.Extensions;
 namespace SpatialGraph.Metadata;
 
 /// <summary>
-/// Records the order and adjacency of edges in a node including the angles between them.
+/// Records the order and adjacency of edges in a node.
 /// </summary>
 public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
 {
     //In order: node id, edge id, angle from node
-    Dictionary<uint, SortedSet<AngleIDPair>> SortedEdges = new();
+    Dictionary<uint, EdgesByAngle> SortedEdges = new();
 
     /// <summary>
     /// Returns a dictionary of connected edges from a node with its angle relative to the node. Keyed by ID, returns node in radians.
     /// </summary>
     /// <param name="nodeID">ID of the node to get its connected edges.</param>
     /// <returns>Dictionary of connected edges.</returns>
-    public IReadOnlyDictionary<uint, float> EdgesAnglesOnNode(uint nodeID) => SortedEdges[nodeID];
-
-    /// <summary>
-    /// Get the next adjacent edge from a specified edge.
-    /// </summary>
-    /// <param name="nodeID">ID of the node on where to find the next adjecent edge.</param>
-    /// <param name="edgeID">ID of the specified edge.</param>
-    /// <returns>Next adjacent edge from a specified edge.</returns>
-    /// <seealso cref="PreviousEdgeFromEdge"/>
-    public uint NextEdgeFromEdge(uint nodeID, uint edgeID)
-    {
-        int EdgeIndex = SortedEdges[nodeID].IndexOfKey(edgeID);
-        if(EdgeIndex != SortedEdges.Count - 1)
-        {
-            return (uint)EdgeIndex + 1;
-        }
-        return 0;
-    }
-
-    /// <summary>
-    /// Get the previous adjacent edge from a specified edge.
-    /// </summary>
-    /// <param name="nodeID">ID of the node on where to find the next adjecent edge.</param>
-    /// <param name="edgeID">ID of the specified edge.</param>
-    /// <returns>Next previous edge from a specified edge.</returns>
-    /// /// <seealso cref="NextEdgeFromEdge"/>
-    public uint PreviousEdgeFromEdge(uint nodeID, uint edgeID)
-    {
-        int EdgeIndex = SortedEdges[nodeID].IndexOfKey(edgeID);
-        if(EdgeIndex != 0)
-        {
-            return (uint)EdgeIndex - 1;
-        }
-        return (uint)SortedEdges.Count - 1;
-    }
-
-    /// <summary>
-    /// Get the angle in rads between the target edge and the next adjacent edge in a node.
-    /// </summary>
-    /// <param name="nodeID">ID of the specified node.</param>
-    /// <param name="edgeID">ID of the specified edge.</param>
-    /// <returns>Angle in rads between the target edge and the next adjacent edge in a node.</returns>
-    public float AngleBetweenNextEdge(uint nodeID, uint edgeID)
-    {
-        uint NextEdgeID = NextEdgeFromEdge(nodeID, edgeID);
-        float radBetweenEdge = MathF.Abs(EdgesAnglesOnNode(nodeID)[edgeID] - EdgesAnglesOnNode(nodeID)[NextEdgeID]);
-        return MathF.Min(radBetweenEdge, 2 * MathF.PI - radBetweenEdge);
-    }
-
-    /// <summary>
-    /// Get the angle in rads between the target edge and the previous adjacent edge in a node.
-    /// </summary>
-    /// <param name="nodeID">ID of the specified node.</param>
-    /// <param name="edgeID">ID of the specified edge.</param>
-    /// <returns>Angle in rads between the target edge and the previous adjacent edge in a node.</returns>
-    public float AngleBetweenPreviousEdge(uint nodeID, uint edgeID)
-    {
-        uint PrevEdgeID = PreviousEdgeFromEdge(nodeID, edgeID);
-        float radBetweenEdge = MathF.Abs(EdgesAnglesOnNode(nodeID)[edgeID] - EdgesAnglesOnNode(nodeID)[PrevEdgeID]);
-        return MathF.Min(radBetweenEdge, 2 * MathF.PI - radBetweenEdge);
-    }
+    public IEdgesByAngle EdgesAnglesOnNode(uint nodeID) => SortedEdges[nodeID];
 
     /// <summary>
     /// Records the order and adjacency of edges in a node including the angles between them in a graph.
@@ -100,10 +40,6 @@ public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
         {
             SortedEdges.Add(node.ID , new());
         } 
-        foreach(ElementRemoved<Node2D> node in modLog.RemovedNodes.Values)
-        {
-            SortedEdges.Remove(node.ID);
-        }
 
         foreach(ElementAdded<Edge> edge in modLog.NewEdges.Values)
         {
@@ -120,22 +56,27 @@ public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
         {
             RemoveEdge(edge.Element);
         }
+
+        foreach(ElementRemoved<Node2D> node in modLog.RemovedNodes.Values)
+        {
+            SortedEdges.Remove(node.ID);
+        }
     }
 
     void AddEdge(Edge edge)
     {
-        SortedEdges[edge.NodeID1].Add(edge.ID, this.EdgeAngleFromNode(edge.ID, edge.NodeID1));
-        SortedEdges[edge.NodeID2].Add(edge.ID, this.EdgeAngleFromNode(edge.ID, edge.NodeID2));
+        SortedEdges[edge.NodeID1].AddEdge(edge.ID, this.EdgeAngleFromNode(edge.ID, edge.NodeID1));
+        SortedEdges[edge.NodeID2].AddEdge(edge.ID, this.EdgeAngleFromNode(edge.ID, edge.NodeID2));
     }
 
     void RemoveEdge(Edge edge)
     {
-        SortedEdges[edge.NodeID1].Remove(edge.ID);
-        SortedEdges[edge.NodeID2].Remove(edge.ID);
+        SortedEdges[edge.NodeID1].RemoveEdge(edge.ID);
+        SortedEdges[edge.NodeID2].RemoveEdge(edge.ID);
     }
 }
 
-internal readonly record struct AngleIDPair(float Angle, uint ID) : IComparable<AngleIDPair>
+public readonly record struct AngleIDPair(float Angle, uint ID) : IComparable<AngleIDPair>
 {
     public int CompareTo(AngleIDPair other)
     {
@@ -146,4 +87,72 @@ internal readonly record struct AngleIDPair(float Angle, uint ID) : IComparable<
         }
         return ID.CompareTo(other.ID);
     }
+}
+
+internal class EdgesByAngle : IEdgesByAngle
+{
+    List<AngleIDPair> orderedEdges = new();
+    public IReadOnlyList<AngleIDPair> OrderedEdges {get;}
+    Dictionary<uint, int> edgeIndex = new();
+    public EdgesByAngle()
+    {
+        OrderedEdges = orderedEdges;
+    }
+
+    public void AddEdge(uint ID, float Angle)
+    {
+        AngleIDPair angleIDPair = new(Angle, ID);
+        int index = orderedEdges.BinarySearch(new(Angle, ID));
+        if(index < 0)
+        {
+            index = ~index;
+        }
+        orderedEdges.Insert(index, angleIDPair);
+        edgeIndex[ID] = index;
+        for(int i = index + 1; i < orderedEdges.Count; i++)
+        {
+            edgeIndex[orderedEdges[i].ID]++;
+        }
+    }
+    public void RemoveEdge(uint ID)
+    {
+        int index = edgeIndex[ID];
+        if(index >= 0)
+        {
+            orderedEdges.RemoveAt(index);
+            edgeIndex.Remove(ID);
+            for(int i = index; i < orderedEdges.Count; i++)
+            {
+                edgeIndex[orderedEdges[i].ID]--;
+            }
+        }
+    }
+
+    public uint NextEdge(uint EdgeID)
+    {
+        int index = edgeIndex[EdgeID];
+        if(index == orderedEdges.Count - 1)
+        {
+            return orderedEdges[0].ID;
+        }
+        return orderedEdges[index + 1].ID;
+    }
+
+    public uint PreviousEdge(uint EdgeID)
+    {
+        int index = edgeIndex[EdgeID];
+        if(index == 0)
+        {
+            return orderedEdges[orderedEdges.Count - 1].ID;
+        }
+        return orderedEdges[index - 1].ID;
+    }
+}
+
+
+public interface IEdgesByAngle
+{
+    public IReadOnlyList<AngleIDPair> OrderedEdges {get;}
+    public uint NextEdge(uint EdgeID);
+    public uint PreviousEdge(uint EdgeID);
 }
