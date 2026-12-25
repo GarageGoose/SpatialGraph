@@ -20,12 +20,3 @@ namespace SpatialGraph.Metadata
     /// </summary>
     internal class NamespaceDoc{}
 }
-
-namespace SpatialGraph.Traversal
-{
-    /// <summary>
-    /// Traversal algorithms for <see cref="IGraph{TNode}"/>s including operations such as floodfill
-    /// and other methods for exploring <see cref="IGraph{TNode}"/>s.
-    /// </summary>
-    internal class NamespaceDoc{}
-}

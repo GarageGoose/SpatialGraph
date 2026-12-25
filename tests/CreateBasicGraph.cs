@@ -1,7 +1,6 @@
 ﻿using System.Numerics;
 using SpatialGraph;
 using SpatialGraph.Metadata;
-using SpatialGraph.Traversal;
 using SpatialGraph.Extensions;
 
 namespace SpatialGraph.Tests;
@@ -61,24 +60,5 @@ public class BasicGraphTests
 
         Assert.Equal(new Vector2(0, 1), graph2D.GetFirstNodeOfEdge(3).Loc);
         Assert.Equal(new Vector2(2, 0), graph2D.GetSecondNodeOfEdge(3).Loc);
-    }
-
-    [Fact]
-    public void TraversalTest()
-    {
-        ObservableGraph<Node2D> graph2D = new();
-        uint NodeID1 = graph2D.AddNode(0, 1);
-        uint NodeID2 = graph2D.AddNode(0, 0);
-        uint NodeID3 = graph2D.AddNode(0, 3);
-        uint DisconnectedNodeID1 = graph2D.AddNode(1, 0);
-        uint DisconnectedNodeID2 = graph2D.AddNode(2, 0);
-        NodeAdjacency<Node2D> adjacentGraph2D = new(graph2D);
-
-        graph2D.AddEdge(NodeID1, NodeID2);
-        graph2D.AddEdge(NodeID2, NodeID3);
-        graph2D.AddEdge(DisconnectedNodeID1, DisconnectedNodeID2);
-
-        Assert.True(adjacentGraph2D.DepthFirstTraversal(NodeID1, NodeID3).IsNodeConnected());
-        Assert.True(!adjacentGraph2D.DepthFirstTraversal(NodeID1, DisconnectedNodeID2).IsNodeConnected());
     }
 }

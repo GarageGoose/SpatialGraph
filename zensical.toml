@@ -20,7 +20,6 @@ nav = [
     { "SpatialGraph" = "api/SpatialGraph/index.md" },
     { "SpatialGraph.Extensions" = "api/SpatialGraph/Extensions/index.md" },
     { "SpatialGraph.Metadata" = "api/SpatialGraph/Metadata/index.md" },
-    { "SpatialGraph.Traversal" = "api/SpatialGraph/Traversal/index.md" }
   ]}
 ]
 
