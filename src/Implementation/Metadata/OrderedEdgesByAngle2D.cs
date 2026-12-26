@@ -76,8 +76,14 @@ public class OrderedEdgesByAngle2D : GraphReadOnlyPlugin<Node2D>
     }
 }
 
+/// <summary>
+/// Stores the angle of an edge from a node.
+/// </summary>
+/// <param name="Angle">Angle of the edge.</param>
+/// <param name="ID">ID of the edge.</param>
 public readonly record struct AngleIDPair(float Angle, uint ID) : IComparable<AngleIDPair>
 {
+    /// <inheritdoc/>
     public int CompareTo(AngleIDPair other)
     {
         int angleComp = Angle.CompareTo(other.Angle);
@@ -149,10 +155,16 @@ internal class EdgesByAngle : IEdgesByAngle
     }
 }
 
-
+/// <summary>
+/// Ordered edges by its angle relative to a node connected to it.
+/// </summary>
 public interface IEdgesByAngle
 {
+    /// <summary>
+    /// List of edges connected to a node, ordered by its angle.
+    /// </summary>
     public IReadOnlyList<AngleIDPair> OrderedEdges {get;}
+
     public uint NextEdge(uint EdgeID);
     public uint PreviousEdge(uint EdgeID);
 }
