@@ -1,4 +1,6 @@
 using System.Numerics;
+using Microsoft.VisualBasic;
+using SpatialGraph.Metadata;
 namespace SpatialGraph.Extensions;
 
 /// <summary>
@@ -249,4 +251,49 @@ public static class BasicGraphOperations
     /// <param name="NodeID">ID of the node to replace its Z location.</param>
     /// <param name="NewZPos">New Z location of the node.</param>
     public static void ReplaceZPosOfNode(this IGraph<Node3D> graph, uint NodeID, float NewZPos) => graph.UpsertNode(graph.Nodes[NodeID].WithZ(NewZPos));
+
+    /// <summary>
+    /// Get classes subscribed to OnGraphModified directly subscribed to the base graph.
+    /// </summary>
+    /// <typeparam name="TGraphPlugin">Class to find.</typeparam>
+    /// <typeparam name="TNode">Type of node the graph uses.</typeparam>
+    /// <param name="graph">Graph to find the GraphPlugin.</param>
+    /// <returns>Classes directly subscribed to the base graph.</returns>
+    public static TGraphPlugin[] GetSubscribedClassRoot<TGraphPlugin, TNode>(this IReadOnlyObservableGraph<TNode> graph) where TNode : struct, INode
+    {
+        HashSet<TGraphPlugin> subscribedClasses = new();
+        foreach(var subscriber in graph.OnGraphModifiedInvocationList())
+        {
+            if(subscriber is TGraphPlugin)
+            {
+                TGraphPlugin graphSubscriber = (TGraphPlugin)subscriber.Target!;
+                subscribedClasses.Add(graphSubscriber);
+            }
+        }
+        return subscribedClasses.ToArray();
+    }
+
+    /// <summary>
+    /// Get classes subscribed to OnGraphModified including classes subscribed from a plugin.
+    /// </summary>
+    /// <typeparam name="TGraphPlugin">GraphPlugin to find.</typeparam>
+    /// <typeparam name="TNode">Type of node the graph uses.</typeparam>
+    /// <param name="graph">Graph to find the GraphPlugin.</param>
+    /// <returns>Classes directly subscribed to the base graph.</returns>
+    public static TGraphPlugin[] GetSubscribedClass<TGraphPlugin, TNode>(this IReadOnlyObservableGraph<TNode> graph) where TNode : struct, INode
+    {
+        HashSet<TGraphPlugin> subscribedClasses = new();
+        HashSet<GraphPlugin<TNode>> graphPlugin = new();
+        HashSet<GraphReadOnlyPlugin<TNode>> graphROPlugin = new();
+        HashSet<Delegate> pendingDelegates = new();
+        foreach(var subscriber in graph.OnGraphModifiedInvocationList())
+        {
+            
+        }
+        while(graphPlugin.Count > 0 || graphROPlugin.Count > 0)
+        {
+            
+        }
+        return subscribedClasses.ToArray();
+    }
 }

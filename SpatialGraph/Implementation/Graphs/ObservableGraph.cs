@@ -31,6 +31,9 @@ public class ObservableGraph<TNode> : Graph<TNode>, IObservableGraph<TNode> wher
     public ObservableGraph(Dictionary<uint, TNode> nodes, Dictionary<uint, Edge> edges) : base(nodes, edges)
     {
     }
+
+    /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModifiedInvocationList() => OnGraphModified?.GetInvocationList() ?? [];
     
     /// <inheritdoc/>
     public override void ApplyChangeSet(GraphChangeSet<TNode> mods)

@@ -37,6 +37,12 @@ public interface IReadOnlyObservableGraph<TNode> : IReadOnlyGraph<TNode> where T
     /// which contains the changes in the graph after it is modified.
     /// </summary>
     event EventHandler<IReadOnlyModificationLog<TNode>>? OnGraphModified;
+
+    /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphModified"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphModified"/>.</returns>
+    public IEnumerable<Delegate> OnGraphModifiedInvocationList();
 }
 
 /// <summary>
@@ -104,4 +110,10 @@ public interface IInterceptableObservableGraph<TNode> : IObservableGraph<TNode>,
     /// Modifications can be changed via the GraphChangeLog before being applied to the graph.
     /// </summary>
     event EventHandler<GraphChangeLog<TNode>>? OnGraphModificationInit;
+
+    /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphModificationInit"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphModificationInit"/>.</returns>
+    public IEnumerable<Delegate> OnGraphModificationInitInvocationList();
 }

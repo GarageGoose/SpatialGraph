@@ -36,6 +36,12 @@ public class InterceptableObservableGraph<TNode> : Graph<TNode>, IInterceptableO
     }
 
     /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModifiedInvocationList() => OnGraphModified?.GetInvocationList() ?? [];
+
+    /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModificationInitInvocationList() => OnGraphModificationInit?.GetInvocationList() ?? [];
+
+    /// <inheritdoc/>
     public override void ApplyChangeSet(GraphChangeSet<TNode> mods) => ApplyBatchedModifications(new(this, mods));
 
     private void ApplyBatchedModifications(GraphChangeLog<TNode> log)

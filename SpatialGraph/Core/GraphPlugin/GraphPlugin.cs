@@ -31,6 +31,12 @@ public abstract class GraphPlugin<TNode> : IInterceptableObservableGraph<TNode> 
         baseGraph.OnGraphModificationInit += InternalOnGraphUpdateInit;
     }
 
+    /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModifiedInvocationList() => BaseGraph.OnGraphModifiedInvocationList() ?? [];
+
+    /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModificationInitInvocationList() => OnGraphModificationInitInvocationList() ?? [];
+
     /// <summary>
     /// Listens to the plugin when an update occurs.
     /// An update is invoked when the base graph is modified by adding, modifying, and removing any of its elements.
@@ -58,9 +64,21 @@ public abstract class GraphPlugin<TNode> : IInterceptableObservableGraph<TNode> 
     public event EventHandler<GraphChangeLog<TNode>>? OnGraphPluginUpdated;
 
     /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphPluginUpdated"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphPluginUpdated"/>.</returns>
+    public IEnumerable<Delegate> OnGraphPluginUpdatedInvocationList() => OnGraphPluginUpdated?.GetInvocationList() ?? [];
+
+    /// <summary>
     /// Emits before the plugin starts logging changes.
     /// </summary>
     public event EventHandler<GraphChangeLog<TNode>>? OnGraphPluginInit;
+
+    /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphPluginInit"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphPluginInit"/>.</returns>
+    public IEnumerable<Delegate> OnGraphPlugininitInvocationList() => OnGraphPluginUpdated?.GetInvocationList() ?? [];
 
     private void InternalOnGraphUpdateInit(object? sender, GraphChangeLog<TNode> modLog)
     {

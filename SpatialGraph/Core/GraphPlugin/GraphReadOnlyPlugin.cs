@@ -30,6 +30,9 @@ public abstract class GraphReadOnlyPlugin<TNode> : IReadOnlyObservableGraph<TNod
         baseGraph.OnGraphModified += InternalOnGraphUpdate;
     }
 
+    /// <inheritdoc/>
+    public virtual IEnumerable<Delegate> OnGraphModifiedInvocationList() => BaseGraph.OnGraphModifiedInvocationList() ?? [];
+
     /// <summary>
     /// Listens to a <see cref="IInterceptableObservableGraph{TNode}"/> when an update occurs.
     /// </summary>
@@ -96,9 +99,21 @@ public abstract class GraphReadOnlyPlugin<TNode> : IReadOnlyObservableGraph<TNod
     public event EventHandler<IReadOnlyModificationLog<TNode>>? OnGraphPluginUpdated;
 
     /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphPluginUpdated"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphPluginUpdated"/>.</returns>
+    public IEnumerable<Delegate> OnGraphPluginUpdatedInvocationList() => OnGraphPluginUpdated?.GetInvocationList() ?? [];
+
+    /// <summary>
     /// Emits after the plugin starts logging changes.
     /// </summary>
     public event EventHandler<IReadOnlyModificationLog<TNode>>? OnGraphPluginInit;
+
+    /// <summary>
+    /// Get subscribed delegates on <see cref="OnGraphPluginInit"/>.
+    /// </summary>
+    /// <returns>Subscribed delegates on <see cref="OnGraphPluginInit"/>.</returns>
+    public IEnumerable<Delegate> OnGraphPlugininitInvocationList() => OnGraphPluginUpdated?.GetInvocationList() ?? [];
 
     private void InternalOnGraphUpdate(object? sender, IReadOnlyModificationLog<TNode> modLog)
     {
