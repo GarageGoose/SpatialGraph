@@ -165,6 +165,17 @@ public interface IEdgesByAngle
     /// </summary>
     public IReadOnlyList<AngleIDPair> OrderedEdges {get;}
 
+    /// <summary>
+    /// The next edge of an edge in terms of its angle from its node.
+    /// </summary>
+    /// <param name="EdgeID">ID of the edge to get its next edge.</param>
+    /// <returns>ID of the edge.</returns>
     public uint NextEdge(uint EdgeID);
+
+    /// <summary>
+    /// The previous edge of an edge in terms of its angle from its node.
+    /// </summary>
+    /// <param name="EdgeID">ID of the edge to get the previous edge.</param>
+    /// <returns>ID of the edge.</returns>
     public uint PreviousEdge(uint EdgeID);
 }
