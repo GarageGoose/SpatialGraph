@@ -1,10 +1,11 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic;
 using SpatialGraph.Metadata;
 namespace SpatialGraph.Extensions;
 
 /// <summary>
-/// Basic operations for a <see cref="IGraph{TNode}"/>, involving individual <see cref="IElement"/>s.
+/// Basic operations for a <see cref="IGraph{TNode}"/>, involving individual <see cref="IElement"/>s and its plugins.
 /// </summary>
 public static class BasicGraphOperations
 {
@@ -264,13 +265,42 @@ public static class BasicGraphOperations
         HashSet<TGraphPlugin> subscribedClasses = new();
         foreach(var subscriber in graph.OnGraphModifiedInvocationList())
         {
-            if(subscriber is TGraphPlugin)
+            if(subscriber.Target is TGraphPlugin)
             {
                 TGraphPlugin graphSubscriber = (TGraphPlugin)subscriber.Target!;
                 subscribedClasses.Add(graphSubscriber);
             }
         }
-        return subscribedClasses.ToArray();
+        return [.. subscribedClasses];
+    }
+
+    /// <summary>
+    /// Get classes subscribed to OnGraphModified directly subscribed to the base graph.
+    /// </summary>
+    /// <typeparam name="TGraphPlugin">Class to find.</typeparam>
+    /// <typeparam name="TNode">Type of node the graph uses.</typeparam>
+    /// <param name="graph">Graph to find the GraphPlugin.</param>
+    /// <returns>Classes directly subscribed to the base graph.</returns>
+    public static TGraphPlugin[] GetSubscribedClassRoot<TGraphPlugin, TNode>(this IInterceptableObservableGraph<TNode> graph) where TNode : struct, INode
+    {
+        HashSet<TGraphPlugin> subscribedClasses = new();
+        foreach(var subscriber in graph.OnGraphModifiedInvocationList())
+        {
+            if(subscriber.Target is TGraphPlugin)
+            {
+                TGraphPlugin graphSubscriber = (TGraphPlugin)subscriber.Target!;
+                subscribedClasses.Add(graphSubscriber);
+            }
+        }
+        foreach(var subscriber in graph.OnGraphModificationInitInvocationList())
+        {
+            if(subscriber.Target is TGraphPlugin)
+            {
+                TGraphPlugin graphSubscriber = (TGraphPlugin)subscriber.Target!;
+                subscribedClasses.Add(graphSubscriber);
+            }
+        }
+        return [.. subscribedClasses];
     }
 
     /// <summary>
@@ -286,14 +316,129 @@ public static class BasicGraphOperations
         HashSet<GraphPlugin<TNode>> graphPlugin = new();
         HashSet<GraphReadOnlyPlugin<TNode>> graphROPlugin = new();
         HashSet<Delegate> pendingDelegates = new();
+        HashSet<Delegate> checkedDelegates = new();
         foreach(var subscriber in graph.OnGraphModifiedInvocationList())
         {
-            
+            CheckDelegate(subscriber);
         }
         while(graphPlugin.Count > 0 || graphROPlugin.Count > 0)
         {
-            
+            foreach(GraphPlugin<TNode> plugin in graphPlugin)
+            {
+                foreach(var subscriber in plugin.OnGraphPlugininitInvocationList().Concat(plugin.OnGraphPluginUpdatedInvocationList()))
+                {
+                    pendingDelegates.Add(subscriber);
+                }
+            }
+            foreach(GraphReadOnlyPlugin<TNode> plugin in graphROPlugin)
+            {
+                foreach(var subscriber in plugin.OnGraphPlugininitInvocationList().Concat(plugin.OnGraphPluginUpdatedInvocationList()))
+                {
+                    pendingDelegates.Add(subscriber);
+                }
+            }
+            graphPlugin.Clear();
+            graphROPlugin.Clear();
+            foreach(Delegate subscriber in pendingDelegates)
+            {
+                CheckDelegate(subscriber);
+            }
         }
-        return subscribedClasses.ToArray();
+        return [.. subscribedClasses];
+
+        void CheckDelegate(Delegate toCheck)
+        {
+            if (checkedDelegates.Contains(toCheck))
+            {
+                return;
+            }
+            checkedDelegates.Add(toCheck);
+            if(toCheck.Target is TGraphPlugin)
+            {
+                TGraphPlugin graphSubscriber = (TGraphPlugin)toCheck.Target!;
+                subscribedClasses.Add(graphSubscriber);
+            }
+
+            if(toCheck.Target is GraphPlugin<TNode>)
+            {
+                graphPlugin.Add((GraphPlugin<TNode>)toCheck.Target!);
+            }
+
+            if(toCheck.Target is GraphReadOnlyPlugin<TNode>)
+            {
+                graphROPlugin.Add((GraphReadOnlyPlugin<TNode>)toCheck.Target!);
+            }
+        }
+    }
+    /// <summary>
+    /// Get classes subscribed to OnGraphModified including classes subscribed from a plugin.
+    /// </summary>
+    /// <typeparam name="TGraphPlugin">GraphPlugin to find.</typeparam>
+    /// <typeparam name="TNode">Type of node the graph uses.</typeparam>
+    /// <param name="graph">Graph to find the GraphPlugin.</param>
+    /// <returns>Classes directly subscribed to the base graph.</returns>
+    public static TGraphPlugin[] GetSubscribedClass<TGraphPlugin, TNode>(this IInterceptableObservableGraph<TNode> graph) where TNode : struct, INode
+    {
+        HashSet<TGraphPlugin> subscribedClasses = new();
+        HashSet<GraphPlugin<TNode>> graphPlugin = new();
+        HashSet<GraphReadOnlyPlugin<TNode>> graphROPlugin = new();
+        HashSet<Delegate> pendingDelegates = new();
+        HashSet<Delegate> checkedDelegates = new();
+        foreach(var subscriber in graph.OnGraphModifiedInvocationList())
+        {
+            CheckDelegate(subscriber);
+        }
+        foreach(var subscriber in graph.OnGraphModificationInitInvocationList())
+        {
+            CheckDelegate(subscriber);
+        }
+        while(graphPlugin.Count > 0 || graphROPlugin.Count > 0)
+        {
+            foreach(GraphPlugin<TNode> plugin in graphPlugin)
+            {
+                foreach(var subscriber in plugin.OnGraphPlugininitInvocationList().Concat(plugin.OnGraphPluginUpdatedInvocationList()))
+                {
+                    pendingDelegates.Add(subscriber);
+                }
+            }
+            foreach(GraphReadOnlyPlugin<TNode> plugin in graphROPlugin)
+            {
+                foreach(var subscriber in plugin.OnGraphPlugininitInvocationList().Concat(plugin.OnGraphPluginUpdatedInvocationList()))
+                {
+                    pendingDelegates.Add(subscriber);
+                }
+            }
+            graphPlugin.Clear();
+            graphROPlugin.Clear();
+            foreach(Delegate subscriber in pendingDelegates)
+            {
+                CheckDelegate(subscriber);
+            }
+        }
+        return [.. subscribedClasses];
+
+        void CheckDelegate(Delegate toCheck)
+        {
+            if (checkedDelegates.Contains(toCheck))
+            {
+                return;
+            }
+            checkedDelegates.Add(toCheck);
+            if(toCheck.Target is TGraphPlugin)
+            {
+                TGraphPlugin graphSubscriber = (TGraphPlugin)toCheck.Target!;
+                subscribedClasses.Add(graphSubscriber);
+            }
+
+            if(toCheck.Target is GraphPlugin<TNode>)
+            {
+                graphPlugin.Add((GraphPlugin<TNode>)toCheck.Target!);
+            }
+
+            if(toCheck.Target is GraphReadOnlyPlugin<TNode>)
+            {
+                graphROPlugin.Add((GraphReadOnlyPlugin<TNode>)toCheck.Target!);
+            }
+        }
     }
 }
