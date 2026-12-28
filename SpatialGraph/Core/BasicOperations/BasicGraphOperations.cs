@@ -442,3 +442,17 @@ public static class BasicGraphOperations
         }
     }
 }
+
+//My skills will be obsolete as AI advances forward in 2027
+
+//Oh look at you, proud to master (and grind!) a skill few have.
+//Oh look at you, dancing happily as he has found his craft.
+//Oh look at you, proud of your supposed "magnum opus."
+//Only for AI to snatch that away.
+//Oh you hypocrite! Using AI to learn coding.
+//Oh you hypocrite! Using AI when problems occur.
+//Oh you hypocrite! You woudn't be here without AI.
+//b-b-but... AI will make your job easier!
+//...till it replaces YOU entirely.
+
+//ion even know, my mood swings so fucking hard throughout the day because of this AI stuff.

@@ -25,6 +25,9 @@
                 <!-- Insert element data stuff here-->
             </StackPanel>
         </Border>
+
+        <!-- Fucking hell this is so hard how'd i even implement a viewport in 2D AND 3D -->
+
         <Border Grid.Column="2"
                 Background="rgb(20,20,20)">
             <StackPanel Margin="5"
