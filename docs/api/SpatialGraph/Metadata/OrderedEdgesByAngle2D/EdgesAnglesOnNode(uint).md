@@ -3,7 +3,7 @@
 Returns a dictionary of connected edges from a node with its angle relative to the node\. Keyed by ID, returns node in radians\.
 
 ```csharp
-public System.Collections.Generic.IReadOnlyDictionary<uint,float> EdgesAnglesOnNode(uint nodeID);
+public SpatialGraph.Metadata.IEdgesByAngle EdgesAnglesOnNode(uint nodeID);
 ```
 #### Parameters
 
@@ -14,5 +14,5 @@ public System.Collections.Generic.IReadOnlyDictionary<uint,float> EdgesAnglesOnN
 ID of the node to get its connected edges\.
 
 #### Returns
-[System\.Collections\.Generic\.IReadOnlyDictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.UInt32](https://learn.microsoft.com/en-us/dotnet/api/system.uint32 'System\.UInt32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')[System\.Single](https://learn.microsoft.com/en-us/dotnet/api/system.single 'System\.Single')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlydictionary-2 'System\.Collections\.Generic\.IReadOnlyDictionary\`2')  
+[IEdgesByAngle](../IEdgesByAngle/index.md 'SpatialGraph\.Metadata\.IEdgesByAngle')  
 Dictionary of connected edges\.

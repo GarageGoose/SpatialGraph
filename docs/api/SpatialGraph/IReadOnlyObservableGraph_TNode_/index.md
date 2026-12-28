@@ -25,6 +25,10 @@ Derived
 
 Implements [SpatialGraph\.IReadOnlyGraph&lt;](../IReadOnlyGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyGraph<TNode>')[TNode](index.md#SpatialGraph.IReadOnlyObservableGraph_TNode_.TNode 'SpatialGraph\.IReadOnlyObservableGraph<TNode>\.TNode')[&gt;](../IReadOnlyGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyGraph<TNode>')
 
+| Methods | |
+| :--- | :--- |
+| [OnGraphModifiedInvocationList()](OnGraphModifiedInvocationList().md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>\.OnGraphModifiedInvocationList()') | Get subscribed delegates on [OnGraphModified](OnGraphModified.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>\.OnGraphModified')\. |
+
 | Events | |
 | :--- | :--- |
 | [OnGraphModified](OnGraphModified.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>\.OnGraphModified') | Event for changes applied\. Invokes with an IReadOnlyModificationLog, which contains the changes in the graph after it is modified\. |

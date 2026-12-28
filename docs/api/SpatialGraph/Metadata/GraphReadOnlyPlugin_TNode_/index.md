@@ -19,8 +19,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Derived  
 ↳ [GraphHistory&lt;TNode&gt;](../GraphHistory_TNode_/index.md 'SpatialGraph\.Metadata\.GraphHistory<TNode>')  
 ↳ [NodeAdjacency&lt;TNode&gt;](../NodeAdjacency_TNode_/index.md 'SpatialGraph\.Metadata\.NodeAdjacency<TNode>')  
-↳ [OrderedEdgesByAngle2D](../OrderedEdgesByAngle2D/index.md 'SpatialGraph\.Metadata\.OrderedEdgesByAngle2D')  
-↳ [QuadTreeNode](../QuadTreeNode/index.md 'SpatialGraph\.Metadata\.QuadTreeNode')
+↳ [OrderedEdgesByAngle2D](../OrderedEdgesByAngle2D/index.md 'SpatialGraph\.Metadata\.OrderedEdgesByAngle2D')
 
 Implements [SpatialGraph\.IReadOnlyObservableGraph&lt;](../../IReadOnlyObservableGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>')[TNode](index.md#SpatialGraph.Metadata.GraphReadOnlyPlugin_TNode_.TNode 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.TNode')[&gt;](../../IReadOnlyObservableGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>'), [SpatialGraph\.IReadOnlyGraph&lt;](../../IReadOnlyGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyGraph<TNode>')[TNode](index.md#SpatialGraph.Metadata.GraphReadOnlyPlugin_TNode_.TNode 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.TNode')[&gt;](../../IReadOnlyGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyGraph<TNode>')
 
@@ -42,6 +41,9 @@ Implements [SpatialGraph\.IReadOnlyObservableGraph&lt;](../../IReadOnlyObservabl
 | Methods | |
 | :--- | :--- |
 | [GenerateID()](GenerateID().md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.GenerateID()') | Generate unique ID for the elements of the graph\. Nodes and edges can share the same ID\. |
+| [OnGraphModifiedInvocationList()](OnGraphModifiedInvocationList().md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphModifiedInvocationList()') | Get subscribed delegates on [OnGraphModified](../../IReadOnlyObservableGraph_TNode_/OnGraphModified.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>\.OnGraphModified')\. |
+| [OnGraphPlugininitInvocationList()](OnGraphPlugininitInvocationList().md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphPlugininitInvocationList()') | Get subscribed delegates on [OnGraphPluginInit](OnGraphPluginInit.md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphPluginInit')\. |
+| [OnGraphPluginUpdatedInvocationList()](OnGraphPluginUpdatedInvocationList().md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphPluginUpdatedInvocationList()') | Get subscribed delegates on [OnGraphPluginUpdated](OnGraphPluginUpdated.md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphPluginUpdated')\. |
 | [OnGraphUpdate(object, IReadOnlyModificationLog&lt;TNode&gt;)](OnGraphUpdate(object,IReadOnlyModificationLog_TNode_).md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>\.OnGraphUpdate(object, SpatialGraph\.IReadOnlyModificationLog<TNode>)') | Emits when a modification occurs in the base graph\. |
 
 | Events | |

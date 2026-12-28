@@ -24,6 +24,10 @@ Implements [SpatialGraph\.IObservableGraph&lt;](../IObservableGraph_TNode_/index
 ### See Also
 - [InterceptableObservableGraph&lt;TNode&gt;](../InterceptableObservableGraph_TNode_/index.md 'SpatialGraph\.InterceptableObservableGraph<TNode>')
 
+| Methods | |
+| :--- | :--- |
+| [OnGraphModificationInitInvocationList()](OnGraphModificationInitInvocationList().md 'SpatialGraph\.IInterceptableObservableGraph<TNode>\.OnGraphModificationInitInvocationList()') | Get subscribed delegates on [OnGraphModificationInit](OnGraphModificationInit.md 'SpatialGraph\.IInterceptableObservableGraph<TNode>\.OnGraphModificationInit')\. |
+
 | Events | |
 | :--- | :--- |
 | [OnGraphModificationInit](OnGraphModificationInit.md 'SpatialGraph\.IInterceptableObservableGraph<TNode>\.OnGraphModificationInit') | Event for incoming changes\. Invokes with a GraphChangeLog which contains the modifications being performed\. Modifications can be changed via the GraphChangeLog before being applied to the graph\. |

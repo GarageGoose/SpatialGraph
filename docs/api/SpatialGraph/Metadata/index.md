@@ -8,17 +8,16 @@ Provides plugins for storing and managing additional metadatas in [IGraph&lt;TNo
 | [GraphPlugin&lt;TNode&gt;](GraphPlugin_TNode_/index.md 'SpatialGraph\.Metadata\.GraphPlugin<TNode>') | Base class for plugins which can observe and modify changes either in [IInterceptableObservableGraph&lt;TNode&gt;](../IInterceptableObservableGraph_TNode_/index.md 'SpatialGraph\.IInterceptableObservableGraph<TNode>') or another [GraphPlugin&lt;TNode&gt;](GraphPlugin_TNode_/index.md 'SpatialGraph\.Metadata\.GraphPlugin<TNode>')\. |
 | [GraphReadOnlyPlugin&lt;TNode&gt;](GraphReadOnlyPlugin_TNode_/index.md 'SpatialGraph\.Metadata\.GraphReadOnlyPlugin<TNode>') | Base class for plugins which can observe changes either in [IReadOnlyObservableGraph&lt;TNode&gt;](../IReadOnlyObservableGraph_TNode_/index.md 'SpatialGraph\.IReadOnlyObservableGraph<TNode>') or another plugin\. |
 | [NodeAdjacency&lt;TNode&gt;](NodeAdjacency_TNode_/index.md 'SpatialGraph\.Metadata\.NodeAdjacency<TNode>') | Records adjecent nodes and edges from a node in a graph\. |
-| [OrderedEdgesByAngle2D](OrderedEdgesByAngle2D/index.md 'SpatialGraph\.Metadata\.OrderedEdgesByAngle2D') | Records the order and adjacency of edges in a node including the angles between them\. |
-| [QuadTreeNode](QuadTreeNode/index.md 'SpatialGraph\.Metadata\.QuadTreeNode') | Quadtree implementation for nodes in a graph\. Enables spatial indexing for nodes\. |
-| [QuadTreeNodeOperations](QuadTreeNodeOperations/index.md 'SpatialGraph\.Metadata\.QuadTreeNodeOperations') | Spatial indexing operations for a 2D node quadtree\. |
+| [OrderedEdgesByAngle2D](OrderedEdgesByAngle2D/index.md 'SpatialGraph\.Metadata\.OrderedEdgesByAngle2D') | Records the order and adjacency of edges in a node\. |
 
 | Structs | |
 | :--- | :--- |
+| [AngleIDPair](AngleIDPair/index.md 'SpatialGraph\.Metadata\.AngleIDPair') | Stores the angle of an edge from a node\. |
 | [GraphSnapshot&lt;TNode&gt;](GraphSnapshot_TNode_/index.md 'SpatialGraph\.Metadata\.GraphSnapshot<TNode>') | Reconstructed graph from a specific modification step\. Used in GraphHistory\. |
 
 | Interfaces | |
 | :--- | :--- |
-| [IReadOnlyQuadTreeNodeCell](IReadOnlyQuadTreeNodeCell/index.md 'SpatialGraph\.Metadata\.IReadOnlyQuadTreeNodeCell') | A specific region in a quadtree which holds nodes or if subdivided, four sub quad trees each on the of the quadrant of the quadtree\. |
+| [IEdgesByAngle](IEdgesByAngle/index.md 'SpatialGraph\.Metadata\.IEdgesByAngle') | Ordered edges by its angle relative to a node connected to it\. |
 
 | Enums | |
 | :--- | :--- |
